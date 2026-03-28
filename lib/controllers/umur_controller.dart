@@ -7,10 +7,8 @@ class UmurController {
     int bulan = sekarang.month - lahir.month;
     int hari = sekarang.day - lahir.day;
 
-    // Logika penyesuaian jika hari/bulan minus
     if (hari < 0) {
       bulan--;
-      // Ambil tanggal terakhir dari bulan sebelumnya
       hari += DateTime(sekarang.year, sekarang.month, 0).day;
     }
     if (bulan < 0) {

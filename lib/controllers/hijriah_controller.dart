@@ -4,7 +4,6 @@ class HijriahController {
   String konversiKeHijriah(DateTime tanggal) {
     try {
       var hDate = HijriCalendar.fromDate(tanggal);
-      // Coba pakai susunan manual kalau toVisualString() masih merah
       return "${hDate.hDay} ${hDate.longMonthName} ${hDate.hYear} H";
     } catch (e) {
       return "Format Error";
@@ -13,8 +12,12 @@ class HijriahController {
 }
 
 // String konversiKeHijriah(DateTime tanggal) {
-//   var hDate = HijriCalendar.fromDate(tanggal);
-//   // Adjust offset untuk timezone Indonesia (-1 seharusnya)
-//   hDate = HijriCalendar(hDate.hYear, hDate.hMonth, hDate.hDay - 1);
-//   return "${hDate.hDay} ${hDate.longMonthName} ${hDate.hYear} H";
-// }z
+//   try {
+//     // untuk timezone Indonesia (-1 hari)
+//     var tanggalAdjusted = tanggal.subtract(const Duration(days: 1));
+//     var hDate = HijriCalendar.fromDate(tanggalAdjusted);
+//     return "${hDate.hDay} ${hDate.longMonthName} ${hDate.hYear} H";
+//   } catch (e) {
+//     return "Format Error";
+//   }
+// }

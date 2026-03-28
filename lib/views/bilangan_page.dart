@@ -71,7 +71,7 @@ class _BilanganPageState extends State<BilanganPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Icon(Icons.numbers_outlined, size: 64, color: Colors.black87),
+            const Icon(Icons.search, size: 64, color: Colors.black87),
             const SizedBox(height: 24),
             _inputField(
               hint: 'Masukkan Angka Bulat',

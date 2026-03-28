@@ -15,27 +15,48 @@ class _PiramidPageState extends State<PiramidPage> {
 
   String _hasilLuas = "0";
   String _hasilVolume = "0";
-  String _pesanPeringatan = "";
+
+  @override
+  void dispose() {
+    _sisiController.dispose();
+    _tinggiController.dispose();
+    super.dispose();
+  }
+
+  void _showError(String pesan) {
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: Colors.black87,
+        content: Text(pesan, style: const TextStyle(color: Colors.white)),
+      ),
+    );
+  }
 
   void _hitung() {
-    setState(() {
-      double s = double.tryParse(_sisiController.text) ?? 0;
-      double t = double.tryParse(_tinggiController.text) ?? 0;
+    double s = double.tryParse(_sisiController.text) ?? 0;
+    double t = double.tryParse(_tinggiController.text) ?? 0;
 
-      // Tetap hitung hasilnya
+    // Cek apakah ada input yang tidak valid
+    if (_sisiController.text.isEmpty || _tinggiController.text.isEmpty) {
+      _showError("Kolom sisi dan tinggi jangan dikosongin ye.");
+      return;
+    }
+
+    if (s < 0 || t < 0) {
+      _showError("SECARA FISIK PIRAMID GAK BOLEH MINUS YA, MASA AMBLAS KE BAWAH TANAH!");
+      return;
+    }
+
+    if (s == 0 || t == 0) {
+      _showError("KALAU NOL ITU NAMANYA BUKAN PIRAMID, TAPI TANAH DATAR.");
+      return;
+    }
+
+  
+    setState(() {
       _hasilLuas = _controller.hitungLuas(s, t).toStringAsFixed(2);
       _hasilVolume = _controller.hitungVolume(s, t).toStringAsFixed(2);
-
-      // Cek apakah ada input minus buat nampilin announcement
-      if (s < 0 || t < 0) {
-        _pesanPeringatan =
-            "⚠️ Catatan: SECARA FISIK PIRAMID GAK BOLEH MINUS YA, MASA AMBLAS KE BAWAH TANAH!";
-      } else if (s == 0 || t == 0) {
-        _pesanPeringatan =
-            "⚠️ Catatan: KALAU NOL ITU NAMANYA BUKA PIRAMID, TAPI TANAH DATAR.";
-      } else {
-        _pesanPeringatan = ""; // Kosongkan kalau input normal
-      }
     });
   }
 
@@ -93,27 +114,6 @@ class _PiramidPageState extends State<PiramidPage> {
                 _buildResultBox("VOLUME", _hasilVolume),
               ],
             ),
-
-            const SizedBox(height: 25),
-
-            // ANNOUNCEMENT / PERINGATAN (Muncul di bawah hasil)
-            if (_pesanPeringatan.isNotEmpty)
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: const Color.fromARGB(255, 228, 17, 17),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color.fromARGB(255, 0, 0, 0)),
-                ),
-                child: Text(
-                  _pesanPeringatan,
-                  style: TextStyle(
-                      color: const Color.fromARGB(255, 255, 255, 255),
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500),
-                ),
-              ),
           ],
         ),
       ),

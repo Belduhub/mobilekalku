@@ -47,6 +47,13 @@ class DashboardPage extends StatelessWidget {
         children: [
           _buildMinimalistTile(
             context,
+            'Anggota Kelompok',
+            'Data Anggota',
+            Icons.people_outline,
+            const KelompokPage(),
+          ),
+          _buildMinimalistTile(
+            context,
             'Kalkulator',
             'Operasi Tambah dan Kurang',
             Icons.calculate_outlined,
@@ -56,7 +63,7 @@ class DashboardPage extends StatelessWidget {
             context,
             'Cek Bilangan',
             'Ganjil Genap dan Prima',
-            Icons.numbers_outlined,
+            Icons.search,
             const BilanganPage(),
           ),
           _buildMinimalistTile(
@@ -82,13 +89,6 @@ class DashboardPage extends StatelessWidget {
           ),
           _buildMinimalistTile(
             context,
-            'Anggota Kelompok',
-            'Data Anggota',
-            Icons.people_outline,
-            const KelompokPage(),
-          ),
-          _buildMinimalistTile(
-            context,
             'Konversi Weton',
             'Cek Hari dan Pasaran Jawa',
             Icons.calendar_month_outlined,
@@ -97,7 +97,7 @@ class DashboardPage extends StatelessWidget {
           _buildMinimalistTile(
             context,
             'Hitung Umur Detail',
-            'Tahun, Bulan, Hari, Jam, Menit',
+            'Input Tanggal Lahir, Lihat Umurmu!',
             Icons.hourglass_empty_outlined,
             const UmurPage(),
           ),

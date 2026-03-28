@@ -8,6 +8,14 @@ class KalkulatorController {
       hasilHitung = angka1 + angka2;
     } else if (operasi == '-') {
       hasilHitung = angka1 - angka2;
+    } else if (operasi == '*') {
+      hasilHitung = angka1 * angka2;
+    } else if (operasi == '/') {
+      if (angka2 != 0) {
+        hasilHitung = angka1 / angka2;
+      } else {
+        return "Error: Pembagi 0";
+      }
     }
 
     return hasilHitung.toString();

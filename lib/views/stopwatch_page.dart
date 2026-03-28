@@ -67,12 +67,12 @@ class _StopwatchPageState extends State<StopwatchPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white, // Sesuaikan warna aplikasi kamu
+      backgroundColor: Colors.white, 
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.black),
-        title: const Text('Stopwatch Pro',
+        title: const Text('Stopwatch',
             style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
       ),
       body: Column(
@@ -84,7 +84,7 @@ class _StopwatchPageState extends State<StopwatchPage> {
             child: _isSettingMode ? _buildTimePicker() : _buildTimeDisplay(),
           ),
 
-          // Bagian Tombol Bulat ala iPhone tapi warna aplikasi kamu
+        
           Expanded(
             flex: 2,
             child: Padding(
@@ -95,7 +95,7 @@ class _StopwatchPageState extends State<StopwatchPage> {
                   _buildRoundButton(
                     onTap: _resetStopwatch,
                     label: "Reset",
-                    backgroundColor: Colors.grey.shade200, // Abu-abu muda
+                    backgroundColor: Colors.grey.shade200, 
                     textColor: Colors.black,
                   ),
                   _buildRoundButton(
@@ -147,7 +147,7 @@ class _StopwatchPageState extends State<StopwatchPage> {
                 child: Text("$i $label",
                     style: const TextStyle(
                         fontSize: 18,
-                        color: Colors.black)))), // Teks hitam di picker
+                        color: Colors.black)))),
       ),
     );
   }
@@ -164,9 +164,9 @@ class _StopwatchPageState extends State<StopwatchPage> {
             _controller.formatWaktu(_elapsedMs),
             style: const TextStyle(
                 fontSize: 64,
-                fontWeight: FontWeight.w200, // Tipis ala iPhone
+                fontWeight: FontWeight.w200,
                 letterSpacing: -2,
-                color: Colors.black // Teks hitam sesuai tema kamu
+                color: Colors.black 
                 ),
           ),
         ],
