@@ -1,0 +1,300 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tugas12obile/views/kalkulator_page.dart';
+
+void main() {
+  group('KalkulatorPage Widget Tests', () {
+    testWidgets('Kalkulator page memiliki judul "Kalkulator"',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      expect(find.text('Kalkulator'), findsOneWidget);
+    });
+
+    testWidgets('Semua tombol angka 0-9 tersedia', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      for (int i = 0; i <= 9; i++) {
+        expect(find.text(i.toString()), findsOneWidget);
+      }
+    });
+
+    testWidgets('Semua tombol operasi tersedia', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      expect(find.text('+'), findsOneWidget);
+      expect(find.text('-'), findsOneWidget);
+      expect(find.text('×'), findsOneWidget);
+      expect(find.text('÷'), findsOneWidget);
+      expect(find.text('='), findsOneWidget);
+      expect(find.text('AC'), findsOneWidget);
+      expect(find.text('DEL'), findsOneWidget);
+      expect(find.text('.'), findsOneWidget);
+    });
+
+    testWidgets('Input angka ditampilkan di display',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      // Tap angka 5
+      await tester.tap(find.text('5'));
+      await tester.pump();
+
+      // Cari TextField dan cek nilainya
+      final textField = tester.widget<TextField>(find.byType(TextField));
+      expect(textField.controller?.text, '5');
+    });
+
+    testWidgets('Operasi penjumlahan sederhana: 5 + 3 = 8',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      // Input: 5 + 3 =
+      await tester.tap(find.text('5'));
+      await tester.pump();
+
+      await tester.tap(find.text('+'));
+      await tester.pump();
+
+      await tester.tap(find.text('3'));
+      await tester.pump();
+
+      await tester.tap(find.text('='));
+      await tester.pump();
+
+      // Cek hasil
+      expect(find.text('8.0'), findsOneWidget);
+    });
+
+    testWidgets('Operasi pengurangan: 10 - 3 = 7',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      // Input: 1, 0, -, 3, =
+      await tester.tap(find.text('1'));
+      await tester.pump();
+
+      await tester.tap(find.text('0'));
+      await tester.pump();
+
+      await tester.tap(find.text('-'));
+      await tester.pump();
+
+      await tester.tap(find.text('3'));
+      await tester.pump();
+
+      await tester.tap(find.text('='));
+      await tester.pump();
+
+      // Cek hasil
+      expect(find.text('7.0'), findsOneWidget);
+    });
+
+    testWidgets('Operasi perkalian: 4 × 5 = 20',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      // Input: 4 × 5 =
+      await tester.tap(find.text('4'));
+      await tester.pump();
+
+      await tester.tap(find.text('×'));
+      await tester.pump();
+
+      await tester.tap(find.text('5'));
+      await tester.pump();
+
+      await tester.tap(find.text('='));
+      await tester.pump();
+
+      // Cek hasil
+      expect(find.text('20.0'), findsOneWidget);
+    });
+
+    testWidgets('Operasi pembagian: 15 ÷ 3 = 5',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      // Input: 1, 5, ÷, 3, =
+      await tester.tap(find.text('1'));
+      await tester.pump();
+
+      await tester.tap(find.text('5'));
+      await tester.pump();
+
+      await tester.tap(find.text('÷'));
+      await tester.pump();
+
+      await tester.tap(find.text('3'));
+      await tester.pump();
+
+      await tester.tap(find.text('='));
+      await tester.pump();
+
+      // Cek hasil
+      expect(find.text('5.0'), findsOneWidget);
+    });
+
+    testWidgets('Tombol AC membersihkan display', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      // Input angka
+      await tester.tap(find.text('5'));
+      await tester.pump();
+
+      await tester.tap(find.text('3'));
+      await tester.pump();
+
+      // Tap AC
+      await tester.tap(find.text('AC'));
+      await tester.pump();
+
+      // Cek display kosong
+      final textField = tester.widget<TextField>(find.byType(TextField));
+      expect(textField.controller?.text, '');
+    });
+
+    testWidgets('Tombol DEL menghapus satu karakter',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      // Input: 1, 2, 3
+      await tester.tap(find.text('1'));
+      await tester.pump();
+
+      await tester.tap(find.text('2'));
+      await tester.pump();
+
+      await tester.tap(find.text('3'));
+      await tester.pump();
+
+      // Tap DEL
+      await tester.tap(find.text('DEL'));
+      await tester.pump();
+
+      // Cek display hanya ada "12"
+      final textField = tester.widget<TextField>(find.byType(TextField));
+      expect(textField.controller?.text, '12');
+    });
+
+    testWidgets('Input bilangan desimal dengan titik',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      // Input: 2.5
+      await tester.tap(find.text('2'));
+      await tester.pump();
+
+      await tester.tap(find.text('.'));
+      await tester.pump();
+
+      await tester.tap(find.text('5'));
+      await tester.pump();
+
+      // Cek display
+      final textField = tester.widget<TextField>(find.byType(TextField));
+      expect(textField.controller?.text, '2.5');
+    });
+
+    testWidgets('Operasi beruntun setelah hasil keluar',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      // Operasi pertama: 5 + 3 = 8
+      await tester.tap(find.text('5'));
+      await tester.pump();
+
+      await tester.tap(find.text('+'));
+      await tester.pump();
+
+      await tester.tap(find.text('3'));
+      await tester.pump();
+
+      await tester.tap(find.text('='));
+      await tester.pump();
+
+      // Hasil 8.0 muncul
+      expect(find.text('8.0'), findsOneWidget);
+
+      // Input angka baru (harus reset)
+      await tester.tap(find.text('2'));
+      await tester.pump();
+
+      final textField = tester.widget<TextField>(find.byType(TextField));
+      expect(textField.controller?.text, '2');
+    });
+
+    testWidgets('Pembagian dengan nol menampilkan error',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: KalkulatorPage(),
+        ),
+      );
+
+      // Input: 5 ÷ 0 =
+      await tester.tap(find.text('5'));
+      await tester.pump();
+
+      await tester.tap(find.text('÷'));
+      await tester.pump();
+
+      await tester.tap(find.text('0'));
+      await tester.pump();
+
+      await tester.tap(find.text('='));
+      await tester.pump();
+
+      // Cek error message
+      expect(find.text('Error: Pembagi 0'), findsOneWidget);
+    });
+  });
+}
